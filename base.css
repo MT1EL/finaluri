@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+body,
+html,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+button {
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+a:hover {
+  text-decoration: underline;
+  color: green;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background-color: #f8f8f8;
+  padding: 12px 24px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 4px 0px rgba(242, 421, 241, 0.25);
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+.gap-1 {
+  gap: 4px;
+}
+.gap-2 {
+  gap: 8px;
+}
+.gap-3 {
+  gap: 12px;
+}
+.gap-4 {
+  gap: 16px;
+}
+
+.base-none {
+  display: none;
+}
+.lg-none {
+  display: block;
+}
+@media (min-width: 740px) {
+  .base-none {
+    display: flex;
+  }
+  .lg-none {
+    display: none;
+  }
+}

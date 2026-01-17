@@ -1,0 +1,186 @@
+header {
+  position: fixed;
+  top: 0;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 12px;
+  border-bottom: 1px solid #0000002e;
+  backdrop-filter: blur(12px);
+}
+.title h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #000;
+}
+.title h4 {
+  font-size: 16px;
+  font-weight: 400;
+  color: #717182;
+}
+.title {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  margin-top: 88px;
+  gap: 24px;
+}
+.post-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fff;
+  border: 1px solid #0000002e;
+  justify-content: space-between;
+}
+.post-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #717182;
+}
+.post-card p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #717182;
+}
+.comment-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #0000002e;
+}
+.comment-count {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.comment-count p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+@media (min-width: 748px) {
+  header {
+    padding: 24px 60px;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 111px;
+  }
+  .user-container {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1250px) {
+  .user-container {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+.user-card {
+  display: flex;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fff;
+  border: 1px solid #0000002e;
+}
+.user-initials-container {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+}
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.user h4 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #000;
+}
+.user h4 span {
+  font-size: 18px;
+  font-weight: 400;
+  color: #717182;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 20px;
+  transition: left 0.3s ease;
+  z-index: 1003;
+}
+
+.mobile-drawer.open {
+  left: 0;
+}
+
+/* Overlay */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1001;
+}
+
+.drawer-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+@keyframes pulseButton {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+  }
+
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.23);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+header button {
+  animation: pulseButton 2.5s ease-in-out infinite;
+}

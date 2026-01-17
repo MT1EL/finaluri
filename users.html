@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="base.css" />
+
+    <title>Sample HTML Page</title>
+    <script src="./components/load_navbar.js"></script>
+    <script>
+      fetch("https://jsonplaceholder.typicode.com/users")
+        .then((res) => res.json())
+        .then((posts) => {
+          const postsContainer = document.getElementById("user-container");
+
+          postsContainer.innerHTML = posts
+            .map(
+              (post) => `
+          <div class="user-card">
+        <div class="user-initials-container">
+          <p>${post.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")}</p>
+        </div>
+        <div class="user">
+          <h4>${post.name} <span>@${post.username}</span></h4>
+          <p>${post.email}</p>
+        </div>
+      </div>
+        `
+            )
+            .join("");
+        });
+    </script>
+  </head>
+  <body>
+    <div id="navbar-container"></div>
+
+    <section class="container user-container" id="user-container"></section>
+  </body>
+</html>
